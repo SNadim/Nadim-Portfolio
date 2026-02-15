@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shariar Nadim | Junior Software Engineer | .NET Developer</title>
+    <meta name="description"
+        content="Portfolio of Shariar Nadim, a Junior Software Engineer at WellDev BD specializing in .NET, Clean Architecture, and Scalable Backend Systems.">
+
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+                            '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        [x-cloak] {
+            display: none !important;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .dark .glass {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #38bdf8, #818cf8, #fb7185);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: gradient-x 5s linear infinite;
+        }
+
+        .skill-bar {
+            height: 8px;
+            border-radius: 4px;
+            background: rgba(56, 189, 248, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skill-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            border-radius: 4px;
+            transition: width 1.5s ease-out;
+        }
+    </style>
+</head>
+
+<body x-data="{ 
+    darkMode: localStorage.getItem('darkMode') === 'true',
+    scrolled: false,
+    init() {
+        this.$watch('darkMode', val => localStorage.setItem('darkMode', val));
+        window.addEventListener('scroll', () => { this.scrolled = window.scrollY > 20 });
+    }
+}" :class="{ 'dark': darkMode }"
+    class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav :class="scrolled ? 'glass py-4 shadow-xl' : 'bg-transparent py-6'"
+        class="fixed w-full z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-tight">
+                <span class="gradient-text">SN.</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="hover:text-primary-500 transition-colors">About</a>
+                <a href="#experience" class="hover:text-primary-500 transition-colors">Experience</a>
+                <a href="#projects" class="hover:text-primary-500 transition-colors">Projects</a>
+                <a href="#skills" class="hover:text-primary-500 transition-colors">Skills</a>
+                <a href="#contact" class="hover:text-primary-500 transition-colors">Contact</a>
+
+                <button @click="darkMode = !darkMode"
+                    class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+                    <i data-lucide="sun" x-show="darkMode" class="w-5 h-5"></i>
+                    <i data-lucide="moon" x-show="!darkMode" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <div class="md:hidden flex items-center space-x-4">
+                <button @click="darkMode = !darkMode"
+                    class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+                    <i data-lucide="sun" x-show="darkMode" class="w-5 h-5"></i>
+                    <i data-lucide="moon" x-show="!darkMode" class="w-5 h-5"></i>
+                </button>
+                <div x-data="{ mobileMenu: false }">
+                    <button @click="mobileMenu = !mobileMenu" class="p-2 relative z-[60]">
+                        <i data-lucide="menu" x-show="!mobileMenu" class="w-6 h-6"></i>
+                        <i data-lucide="x" x-show="mobileMenu" class="w-6 h-6" x-cloak></i>
+                    </button>
+
+                    <!-- Mobile Dropdown -->
+                    <div x-show="mobileMenu" x-cloak x-transition:enter="transition ease-out duration-200"
+                        x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
+                        x-transition:leave="transition ease-in duration-150"
+                        x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
+                        @click.away="mobileMenu = false"
+                        class="fixed inset-0 z-50 flex items-center justify-center p-6 sm:p-12">
+                        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+                        <div class="relative glass w-full max-w-sm rounded-3xl p-8 flex flex-col space-y-6 text-center">
+                            <a href="#about" @click="mobileMenu = false" class="text-2xl font-bold">About</a>
+                            <a href="#experience" @click="mobileMenu = false" class="text-2xl font-bold">Experience</a>
+                            <a href="#projects" @click="mobileMenu = false" class="text-2xl font-bold">Projects</a>
+                            <a href="#skills" @click="mobileMenu = false" class="text-2xl font-bold">Skills</a>
+                            <a href="#contact" @click="mobileMenu = false" class="text-2xl font-bold">Contact</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="min-h-screen flex items-center justify-center pt-20">
+            <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div
+                        class="inline-block px-4 py-2 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 text-sm font-semibold mb-2">
+                        Available for opportunities
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-extrabold leading-tight">
+                        Hi, I'm <br>
+                        <span class="gradient-text">Shariar Nadim</span>
+                    </h1>
+                    <div class="text-2xl md:text-3xl font-medium text-slate-600 dark:text-slate-400" x-data="{
+                        titles: ['Junior Software Engineer', '.NET Developer', 'Problem Solver'],
+                        currentTitle: '',
+                        index: 0,
+                        charIndex: 0,
+                        isDeleting: false,
+                        type() {
+                            let fullTitle = this.titles[this.index];
+                            if (this.isDeleting) {
+                                this.currentTitle = fullTitle.substring(0, this.charIndex - 1);
+                                this.charIndex--;
+                            } else {
+                                this.currentTitle = fullTitle.substring(0, this.charIndex + 1);
+                                this.charIndex++;
+                            }
+
+                            let typeSpeed = this.isDeleting ? 50 : 100;
+
+                            if (!this.isDeleting && this.charIndex === fullTitle.length) {
+                                typeSpeed = 2000;
+                                this.isDeleting = true;
+                            } else if (this.isDeleting && this.charIndex === 0) {
+                                this.isDeleting = false;
+                                this.index = (this.index + 1) % this.titles.length;
+                                typeSpeed = 500;
+                            }
+
+                            setTimeout(() => this.type(), typeSpeed);
+                        }
+                    }" x-init="type()">
+                        <span x-text="currentTitle"></span><span class="animate-pulse">|</span>
+                    </div>
+                    <p class="text-lg text-slate-600 dark:text-slate-400 max-w-lg leading-relaxed">
+                        Passionate about building scalable backend systems, clean architecture solutions, and
+                        high-performance applications.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <a href="#contact"
+                            class="px-8 py-4 bg-primary-600 hover:bg-primary-700 text-white rounded-xl font-bold transition-all transform hover:-translate-y-1 shadow-lg shadow-primary-500/25">
+                            Contact Me
+                        </a>
+                        <a href="#projects"
+                            class="px-8 py-4 glass hover:bg-slate-200 dark:hover:bg-slate-800 rounded-xl font-bold transition-all transform hover:-translate-y-1">
+                            View Projects
+                        </a>
+                        <a href="#"
+                            class="px-8 py-4 border border-slate-200 dark:border-slate-800 hover:border-primary-500 rounded-xl font-bold transition-all flex items-center gap-2">
+                            <i data-lucide="download" class="w-5 h-5"></i>
+                            Resume
+                        </a>
+                    </div>
+                </div>
+                <!-- Interactive Tech Icons Grid -->
+                <div class="relative hidden md:block">
+                    <div
+                        class="absolute -inset-4 bg-gradient-to-r from-primary-500 to-indigo-500 rounded-full blur-3xl opacity-20 animate-pulse-slow">
+                    </div>
+                    <div class="relative grid grid-cols-3 gap-6 animate-float">
+                        <div
+                            class="glass p-6 rounded-3xl flex items-center justify-center group hover:scale-110 transition-transform">
+                            <i data-lucide="code-2" class="w-12 h-12 text-blue-500"></i>
+                        </div>
+                        <div
+                            class="glass p-8 rounded-3xl flex items-center justify-center mt-12 group hover:scale-110 transition-transform">
+                            <i data-lucide="database" class="w-12 h-12 text-emerald-500"></i>
+                        </div>
+                        <div
+                            class="glass p-6 rounded-3xl flex items-center justify-center group hover:scale-110 transition-transform">
+                            <i data-lucide="layers" class="w-12 h-12 text-indigo-500"></i>
+                        </div>
+                        <div
+                            class="glass p-8 rounded-3xl flex items-center justify-center group hover:scale-110 transition-transform">
+                            <i data-lucide="server" class="w-12 h-12 text-rose-500"></i>
+                        </div>
+                        <div
+                            class="glass p-6 rounded-3xl flex items-center justify-center mt-12 group hover:scale-110 transition-transform">
+                            <i data-lucide="cpu" class="w-12 h-12 text-amber-500"></i>
+                        </div>
+                        <div
+                            class="glass p-8 rounded-3xl flex items-center justify-center group hover:scale-110 transition-transform">
+                            <i data-lucide="github" class="w-12 h-12 text-slate-500"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="py-24 bg-slate-100/50 dark:bg-slate-900/50">
+            <div class="container mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div class="order-2 md:order-1">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-8 flex items-center gap-4">
+                            <span class="w-12 h-1 bg-primary-500 rounded-full"></span>
+                            About Me
+                        </h2>
+                        <div class="space-y-6 text-lg text-slate-600 dark:text-slate-400">
+                            <p>
+                                A passionate software engineer with industry experience in e-commerce and scalable
+                                backend systems.
+                                Experienced in building microservices, implementing search systems, optimizing
+                                databases, and developing enterprise-level solutions.
+                            </p>
+                            <p>
+                                I hold a BSc in Computer Science & Engineering from <span
+                                    class="text-primary-500 font-semibold">Ahsanullah University of Science and
+                                    Technology (AUST)</span>.
+                                My journey in software engineering is driven by a strong foundation in OOP, data
+                                structures, and system design, combined with a relentless desire to solve complex
+                                problems.
+                            </p>
+                            <div class="grid grid-cols-2 gap-4 pt-6">
+                                <div class="glass p-4 rounded-2xl">
+                                    <div class="text-3xl font-bold gradient-text">2+</div>
+                                    <div class="text-sm">Years Experience</div>
+                                </div>
+                                <div class="glass p-4 rounded-2xl">
+                                    <div class="text-3xl font-bold gradient-text">10+</div>
+                                    <div class="text-sm">Projects Completed</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2 flex justify-center">
+                        <div class="relative w-64 h-64 md:w-80 md:h-80">
+                            <div class="absolute inset-0 bg-primary-500 rounded-3xl rotate-6 opacity-20"></div>
+                            <div class="absolute inset-0 border-2 border-primary-500 rounded-3xl -rotate-3"></div>
+                            <div class="absolute inset-0 glass rounded-3xl overflow-hidden shadow-2xl">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974&auto=format&fit=crop"
+                                    alt="Shariar Nadim" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Timeline -->
+        <section id="experience" class="py-24">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center">
+                    Professional <span class="gradient-text">Experience</span>
+                </h2>
+
+                <div class="max-w-4xl mx-auto space-y-12">
+                    <!-- WellDev BD -->
+                    <div class="relative pl-8 md:pl-0">
+                        <div class="md:flex items-center group">
+                            <div class="md:w-1/2 md:pr-12 md:text-right">
+                                <h3 class="text-2xl font-bold truncate">WellDev BD</h3>
+                                <p class="text-primary-500 font-semibold">Junior Software Engineer</p>
+                                <p class="text-sm text-slate-500">Current</p>
+                            </div>
+                            <div
+                                class="absolute left-1 md:relative md:left-auto w-4 h-4 rounded-full bg-primary-500 shadow-[0_0_15px_rgba(56,189,248,0.5)] z-10 transition-transform group-hover:scale-125">
+                            </div>
+                            <div
+                                class="md:w-1/2 md:pl-12 mt-4 md:mt-0 glass p-6 rounded-2xl transform transition-transform group-hover:scale-[1.02]">
+                                <ul class="list-disc list-inside space-y-2 text-slate-600 dark:text-slate-400">
+                                    <li>Working on scalable backend systems</li>
+                                    <li>Implementing Microservices & Clean Architecture</li>
+                                    <li>API development & system optimization</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div
+                            class="absolute left-[7px] md:left-1/2 top-4 bottom-0 w-[2px] bg-slate-200 dark:bg-slate-800 -translate-x-1/2 ">
+                        </div>
+                    </div>
+
+                    <!-- othoba.com -->
+                    <div class="relative pl-8 md:pl-0">
+                        <div class="md:flex items-center flex-row-reverse group">
+                            <div class="md:w-1/2 md:pl-12">
+                                <h3 class="text-2xl font-bold truncate">othoba.com (PRAN RFL Group)</h3>
+                                <p class="text-primary-500 font-semibold">Software Engineer</p>
+                                <p class="text-sm text-slate-500">Previous</p>
+                            </div>
+                            <div
+                                class="absolute left-1 md:relative md:left-auto w-4 h-4 rounded-full bg-slate-300 dark:bg-slate-700 z-10 transition-all group-hover:bg-primary-500 group-hover:scale-125">
+                            </div>
+                            <div
+                                class="md:w-1/2 md:pr-12 mt-4 md:mt-0 glass p-6 rounded-2xl transform transition-transform group-hover:scale-[1.02]">
+                                <ul class="list-disc list-inside space-y-2 text-slate-600 dark:text-slate-400">
+                                    <li>Developed abandoned cart reporting system</li>
+                                    <li>Built salesperson dashboard</li>
+                                    <li>Implemented Typesense search</li>
+                                    <li>Optimized database & stored procedures</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- HubXpert -->
+                    <div class="relative pl-8 md:pl-0">
+                        <div class="md:flex items-center group">
+                            <div class="md:w-1/2 md:pr-12 md:text-right">
+                                <h3 class="text-2xl font-bold truncate">HubXpert</h3>
+                                <p class="text-primary-500 font-semibold">Intern</p>
+                                <p class="text-sm text-slate-500">Internship</p>
+                            </div>
+                            <div
+                                class="absolute left-1 md:relative md:left-auto w-4 h-4 rounded-full bg-slate-300 dark:bg-slate-700 z-10 transition-all group-hover:bg-primary-500 group-hover:scale-125">
+                            </div>
+                            <div
+                                class="md:w-1/2 md:pl-12 mt-4 md:mt-0 glass p-6 rounded-2xl transform transition-transform group-hover:scale-[1.02]">
+                                <ul class="list-disc list-inside space-y-2 text-slate-600 dark:text-slate-400">
+                                    <li>Assisted in backend development</li>
+                                    <li>API implementation & database design tasks</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-24 bg-slate-100/50 dark:bg-slate-900/50">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-bold mb-4">Featured <span
+                                class="gradient-text">Projects</span></h2>
+                        <p class="text-slate-600 dark:text-slate-400">Selected work that demonstrates my technical
+                            capabilities.</p>
+                    </div>
+                    <a href="#" class="text-primary-500 font-bold hover:underline">View all on GitHub &rarr;</a>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" x-data="{
+                    projects: [
+                        { title: 'E-commerce Backend', desc: 'Scalable backend system with microservices architecture.', tags: ['.NET Core', 'PostgreSQL', 'Docker'], link: '#' },
+                        { title: 'Marketing Tracking', desc: 'Software for tracking and analyzing marketing campaigns.', tags: ['C#', 'SQL Server', 'REST API'], link: '#' },
+                        { title: 'MockTest System', desc: 'Java Swing based MCQ system for examination management.', tags: ['Java', 'Swing', 'JDBC'], link: '#' },
+                        { title: 'Vehicle Tracking', desc: 'Real-time vehicle tracking concept using Mapbox API.', tags: ['JavaScript', 'Mapbox', 'Node.js'], link: '#' },
+                        { title: 'Pothole Detection', desc: 'Thesis project using Deep Learning for road safety.', tags: ['Python', 'CNN', 'Deep Learning'], link: '#' }
+                    ]
+                }">
+                    <template x-for="project in projects" :key="project.title">
+                        <div
+                            class="glass p-8 rounded-3xl group hover:scale-[1.02] transition-all flex flex-col h-full border border-transparent hover:border-primary-500/50">
+                            <div class="flex justify-between items-start mb-6">
+                                <div class="p-3 bg-primary-500/10 rounded-2xl">
+                                    <i data-lucide="folder" class="w-8 h-8 text-primary-500"></i>
+                                </div>
+                                <div class="flex gap-4">
+                                    <a :href="project.link"
+                                        class="text-slate-400 hover:text-primary-500 transition-colors">
+                                        <i data-lucide="github" class="w-6 h-6"></i>
+                                    </a>
+                                    <a :href="project.link"
+                                        class="text-slate-400 hover:text-primary-500 transition-colors">
+                                        <i data-lucide="external-link" class="w-6 h-6"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 group-hover:text-primary-500 transition-colors"
+                                x-text="project.title"></h3>
+                            <p class="text-slate-600 dark:text-slate-400 mb-6 flex-grow" x-text="project.desc"></p>
+                            <div class="flex flex-wrap gap-2">
+                                <template x-for="tag in project.tags" :key="tag">
+                                    <span
+                                        class="px-3 py-1 bg-slate-200 dark:bg-slate-800 text-xs font-semibold rounded-full"
+                                        x-text="tag"></span>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-24">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center">Technical <span
+                        class="gradient-text">Skills</span></h2>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" x-data="{
+                    categories: [
+                        { name: 'Backend', skills: [
+                            { name: '.NET Core / ASP.NET', level: 90 },
+                            { name: 'C#', level: 95 },
+                            { name: 'SQL Server / PostgreSQL', level: 85 },
+                            { name: 'Entity Framework / LINQ', level: 90 }
+                        ]},
+                        { name: 'Architecture & DevOps', skills: [
+                            { name: 'Clean Architecture', level: 85 },
+                            { name: 'Microservices', level: 80 },
+                            { name: 'Docker', level: 75 },
+                            { name: 'gRPC / REST', level: 85 }
+                        ]},
+                        { name: 'Frontend & Others', skills: [
+                            { name: 'HTML / CSS / JS', level: 70 },
+                            { name: 'Typesense Search', level: 80 },
+                            { name: 'OOP & Data Structures', level: 95 },
+                            { name: 'Problem Solving', level: 90 }
+                        ]}
+                    ]
+                }">
+                    <template x-for="category in categories" :key="category.name">
+                        <div class="glass p-8 rounded-3xl">
+                            <h3 class="text-xl font-bold mb-6 text-primary-500" x-text="category.name"></h3>
+                            <div class="space-y-6">
+                                <template x-for="skill in category.skills" :key="skill.name">
+                                    <div>
+                                        <div class="flex justify-between mb-2">
+                                            <span class="font-medium" x-text="skill.name"></span>
+                                            <span class="text-slate-500 text-sm" x-text="skill.level + '%'"></span>
+                                        </div>
+                                        <div class="skill-bar">
+                                            <div class="skill-progress" :style="'width: ' + skill.level + '%'"></div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements -->
+        <section class="py-24 bg-slate-100/50 dark:bg-slate-900/50">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center">Key <span
+                        class="gradient-text">Achievements</span></h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="glass p-8 rounded-3xl text-center flex flex-col items-center">
+                        <div class="p-4 bg-amber-500/10 rounded-2xl mb-6">
+                            <i data-lucide="award" class="w-10 h-10 text-amber-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">LeetCode Completion</h3>
+                        <p class="text-slate-600 dark:text-slate-400">Completed 100 Days of LeetCode, solving complex
+                            algorithmic problems consistently.</p>
+                    </div>
+                    <div class="glass p-8 rounded-3xl text-center flex flex-col items-center">
+                        <div class="p-4 bg-blue-500/10 rounded-2xl mb-6">
+                            <i data-lucide="briefcase" class="w-10 h-10 text-blue-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Enterprise Experience</h3>
+                        <p class="text-slate-600 dark:text-slate-400">Built scalable systems for large-scale e-commerce
+                            platforms like othoba.com.</p>
+                    </div>
+                    <div class="glass p-8 rounded-3xl text-center flex flex-col items-center">
+                        <div class="p-4 bg-emerald-500/10 rounded-2xl mb-6">
+                            <i data-lucide="zap" class="w-10 h-10 text-emerald-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Modern Tech Stack</h3>
+                        <p class="text-slate-600 dark:text-slate-400">Extensive experience in Microservices, gRPC, and
+                            Clean Architecture solutions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24">
+            <div class="container mx-auto px-6">
+                <div class="max-w-5xl mx-auto glass rounded-[2rem] overflow-hidden grid md:grid-cols-2">
+                    <div class="p-8 md:p-12 bg-primary-600 text-white">
+                        <h2 class="text-3xl font-bold mb-6">Let's Connect</h2>
+                        <p class="text-primary-100 mb-12 text-lg">
+                            I'm always open to discussing new projects, creative ideas, or opportunities to be part of
+                            your vision.
+                        </p>
+
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 glass rounded-xl flex items-center justify-center">
+                                    <i data-lucide="mail" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-primary-200 uppercase font-bold tracking-wider">Email Me
+                                    </div>
+                                    <div class="font-medium">contact@shariarnadim.dev</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 glass rounded-xl flex items-center justify-center">
+                                    <i data-lucide="linkedin" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-primary-200 uppercase font-bold tracking-wider">LinkedIn
+                                    </div>
+                                    <div class="font-medium">shariar-nadim</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 glass rounded-xl flex items-center justify-center">
+                                    <i data-lucide="github" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-primary-200 uppercase font-bold tracking-wider">GitHub
+                                    </div>
+                                    <div class="font-medium">shariarnadim</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-8 md:p-12">
+                        <form x-data="{ 
+                            submitted: false,
+                            formData: { name: '', email: '', message: '' },
+                            submit() {
+                                this.submitted = true;
+                                setTimeout(() => this.submitted = false, 3000);
+                                this.formData = { name: '', email: '', message: '' };
+                            }
+                        }" @submit.prevent="submit" class="space-y-6">
+                            <div x-show="submitted" x-transition
+                                class="p-4 bg-emerald-500/10 text-emerald-500 rounded-xl font-medium text-center">
+                                Message sent successfully!
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-sm font-bold mb-2 uppercase tracking-wide opacity-50">Name</label>
+                                <input type="text" x-model="formData.name" required
+                                    class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary-500 transition-all outline-none"
+                                    placeholder="Your Name">
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-sm font-bold mb-2 uppercase tracking-wide opacity-50">Email</label>
+                                <input type="email" x-model="formData.email" required
+                                    class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary-500 transition-all outline-none"
+                                    placeholder="your@email.com">
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-sm font-bold mb-2 uppercase tracking-wide opacity-50">Message</label>
+                                <textarea rows="4" x-model="formData.message" required
+                                    class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary-500 transition-all outline-none"
+                                    placeholder="How can I help you?"></textarea>
+                            </div>
+                            <button
+                                class="w-full py-4 bg-primary-600 hover:bg-primary-700 text-white rounded-xl font-bold transition-all transform hover:-translate-y-1 shadow-lg shadow-primary-500/25">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-slate-200 dark:border-slate-800">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <a href="#" class="text-2xl font-bold gradient-text">SN.</a>
+                <p class="mt-2 text-slate-500 text-sm">© 2026 Shariar Nadim. All rights reserved.</p>
+            </div>
+            <div class="flex space-x-6">
+                <a href="#" class="text-slate-500 hover:text-primary-500 transition-colors"><i data-lucide="github"
+                        class="w-5 h-5"></i></a>
+                <a href="#" class="text-slate-500 hover:text-primary-500 transition-colors"><i data-lucide="linkedin"
+                        class="w-5 h-5"></i></a>
+                <a href="#" class="text-slate-500 hover:text-primary-500 transition-colors"><i data-lucide="twitter"
+                        class="w-5 h-5"></i></a>
+            </div>
+            <div class="text-sm font-medium">
+                Built with <span class="text-rose-500">♥</span> & Tailwind CSS
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Reveal animations on scroll (simple implementation)
+        const observeElements = () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+                observer.observe(section);
+            });
+        };
+
+        // Note: We need to handle the hero separately because it's first
+        window.onload = () => {
+            observeElements();
+        };
+    </script>
+</body>
+
+</html>
