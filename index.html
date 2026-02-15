@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" xmlns:x-transition="http://www.w3.org/1999/xhtml">
 
 <head>
     <meta charset="UTF-8">
@@ -319,7 +319,7 @@
                             <div class="absolute inset-0 bg-primary-500 rounded-3xl rotate-6 opacity-20"></div>
                             <div class="absolute inset-0 border-2 border-primary-500 rounded-3xl -rotate-3"></div>
                             <div class="absolute inset-0 glass rounded-3xl overflow-hidden shadow-2xl">
-                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974&auto=format&fit=crop"
+                                <img src="https://media.licdn.com/dms/image/v2/D5603AQHuKWO4DZjPog/profile-displayphoto-crop_800_800/B56ZfQFg67G0AM-/0/1751542798581?e=1772668800&v=beta&t=IZiov-kvqIJk-iJFwYPjA7O3iOnJuB9cQqCRZe_5poM"
                                     alt="Shariar Nadim" class="w-full h-full object-cover">
                             </div>
                         </div>
@@ -567,7 +567,7 @@
                                 <div>
                                     <div class="text-sm text-primary-200 uppercase font-bold tracking-wider">Email Me
                                     </div>
-                                    <div class="font-medium">contact@shariarnadim.dev</div>
+                                    <div class="font-medium">shariarnadim21@gmail.com</div>
                                 </div>
                             </div>
                             <div class="flex items-center gap-4">
@@ -577,7 +577,7 @@
                                 <div>
                                     <div class="text-sm text-primary-200 uppercase font-bold tracking-wider">LinkedIn
                                     </div>
-                                    <div class="font-medium">shariar-nadim</div>
+                                    <div class="font-medium">shariarnadim</div>
                                 </div>
                             </div>
                             <div class="flex items-center gap-4">
@@ -587,7 +587,7 @@
                                 <div>
                                     <div class="text-sm text-primary-200 uppercase font-bold tracking-wider">GitHub
                                     </div>
-                                    <div class="font-medium">shariarnadim</div>
+                                    <div class="font-medium">SNadim</div>
                                 </div>
                             </div>
                         </div>
@@ -596,16 +596,63 @@
                     <div class="p-8 md:p-12">
                         <form x-data="{ 
                             submitted: false,
-                            formData: { name: '', email: '', message: '' },
-                            submit() {
-                                this.submitted = true;
-                                setTimeout(() => this.submitted = false, 3000);
-                                this.formData = { name: '', email: '', message: '' };
+                            loading: false,
+                            error: '',
+                            formData: { 
+                                name: '', 
+                                email: '', 
+                                message: '',
+                                access_key: '46bac26b-05c3-4063-9f97-a44200b91c7c'
+                            },
+                            async submit() {
+                                this.loading = true;
+                                this.error = '';
+                                this.submitted = false;
+
+                                // Build the payload for Web3Forms
+                                const payload = {
+                                    ...this.formData,
+                                    from_name: this.formData.name || 'Portfolio Visitor',
+                                    subject: 'New Message from Portfolio: ' + (this.formData.name || 'Visitor')
+                                };
+
+                                try {
+                                    const response = await fetch('https://api.web3forms.com/submit', {
+                                        method: 'POST',
+                                        headers: {
+                                            'Content-Type': 'application/json',
+                                            'Accept': 'application/json'
+                                        },
+                                        body: JSON.stringify(payload)
+                                    });
+
+                                    const result = await response.json();
+
+                                    if (result.success) {
+                                        this.submitted = true;
+                                        this.formData.name = '';
+                                        this.formData.email = '';
+                                        this.formData.message = '';
+                                        // Reset error to clear any previous failed attempts
+                                        this.error = '';
+                                        setTimeout(() => this.submitted = false, 5000);
+                                    } else {
+                                        this.error = result.message || 'Submission failed. Please check your Access Key.';
+                                    }
+                                } catch (err) {
+                                    this.error = 'Network error. Please check your internet connection.';
+                                } finally {
+                                    this.loading = false;
+                                }
                             }
                         }" @submit.prevent="submit" class="space-y-6">
-                            <div x-show="submitted" x-transition
+                            <div x-show="submitted" x-cloak x-transition
                                 class="p-4 bg-emerald-500/10 text-emerald-500 rounded-xl font-medium text-center">
                                 Message sent successfully!
+                            </div>
+                            <div x-show="error" x-cloak x-transition
+                                class="p-4 bg-rose-500/10 text-rose-500 rounded-xl font-medium text-center"
+                                x-text="error">
                             </div>
                             <div>
                                 <label
@@ -628,9 +675,11 @@
                                     class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl p-4 focus:ring-2 focus:ring-primary-500 transition-all outline-none"
                                     placeholder="How can I help you?"></textarea>
                             </div>
-                            <button
-                                class="w-full py-4 bg-primary-600 hover:bg-primary-700 text-white rounded-xl font-bold transition-all transform hover:-translate-y-1 shadow-lg shadow-primary-500/25">
-                                Send Message
+                            <button :disabled="loading"
+                                class="w-full py-4 bg-primary-600 hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl font-bold transition-all transform hover:-translate-y-1 shadow-lg shadow-primary-500/25 flex items-center justify-center gap-2">
+                                <span x-show="loading"
+                                    class="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></span>
+                                <span x-text="loading ? 'Sending...' : 'Send Message'"></span>
                             </button>
                         </form>
                     </div>
